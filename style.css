@@ -109,7 +109,7 @@ mark { background: linear-gradient(transparent 55%, var(--green) 55% 92%, transp
 @keyframes blink { 50% { opacity: .15; } }
 h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .22em; font: 400 clamp(3.6rem, 10.5vw, 9.4rem)/.9 var(--display); color: var(--blue); text-transform: uppercase; letter-spacing: -.005em; }
 h1 .w2 { font-style: normal; }
-h1 .px { font: 700 1.32em/0 var(--pixel); color: var(--red); display: inline-block; margin: 0 -.035em 0 -.01em; vertical-align: baseline; }
+h1 .px { display: inline-block; width: .47em; height: .735em; margin: 0 .03em; color: transparent; background: url('img/pixel-o.svg') center / 100% 100% no-repeat; overflow: hidden; }
 h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-delay: calc(var(--i) * 45ms + .15s); }
 @keyframes pop { from { opacity: 0; transform: translateY(.4em) rotate(8deg) scale(.6); } }
 .hd { position: absolute; width: 14px; height: 14px; background: var(--cream); border: 2.5px solid var(--blue); }
