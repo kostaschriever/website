@@ -22,6 +22,16 @@ window.SITE = {
     { id: '', start: '', end: '', clip: '', title: 'Derde video', client: 'Bright', note: '', own: false },
   ],
 
+  // BREAKDOWNS: ruw materiaal naast het eindresultaat, plus een screenshot van je tijdlijn.
+  // raw/final: YouTube-ID met start/end, of een kort mp4-bestand (clip) in video/.
+  // timeline: screenshot van je Premiere-tijdlijn in img/, bijv. 'img/tijdlijn-1.jpg'
+  breakdowns: [
+    { title: 'Breakdown 1', client: 'Bright', note: 'Wat je toevoegde: tempo, b-roll, captions, sound design.',
+      raw: { id: '', start: '', end: '', clip: '' }, final: { id: '', start: '', end: '', clip: '' }, timeline: '' },
+    { title: 'Breakdown 2', client: 'KostaWorks FDM', note: '',
+      raw: { id: '', start: '', end: '', clip: '' }, final: { id: '', start: '', end: '', clip: '' }, timeline: '' },
+  ],
+
   // SHORTS / REELS (verticaal). own: true = van je eigen kanaal.
   shorts: [
     { id: '', title: 'Short 1', client: 'Bright', views: '', own: false },
@@ -33,6 +43,7 @@ window.SITE = {
   // EIGEN KANAAL
   channel: {
     name: 'KostaWorks FDM',
+    logo: 'img/kostaworks-logo.webp',
     youtube: '',            // bijv. 'https://www.youtube.com/@kostaworks_fdm'
     instagram: '',          // bijv. 'https://www.instagram.com/kostaworks_fdm'
     stats: [                // alleen echte cijfers; leeg = verborgen

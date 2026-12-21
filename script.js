@@ -35,18 +35,17 @@
   const clipObserver = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .3 });
 
   /* ---------- Hero ---------- */
-  const h1 = $('h1');
   let li = 0;
-  h1.innerHTML = h1.innerHTML.split(/(<br>|<span>\.<\/span>)/).map(part =>
-    part.startsWith('<') ? part.replace('>.<', ` style="--i:${li++}" class="l">.<`) : part ? `<span class="word">${[...part].map(ch => `<span class="l" style="--i:${li++}">${esc(ch)}</span>`).join('')}</span>` : ''
-  ).join('');
+  const letters = (word, cls = '') => [...word].map((ch, i) => `<span class="l${cls && i === 1 ? ' ' + cls : ''}" style="--i:${li++}">${esc(ch)}</span>`).join('');
+  $('h1').innerHTML = `<span class="w1">${letters('Kosta', 'px')}</span><span class="w2">${letters('Schriever')}</span>`;
   $('#me').innerHTML = S.photo
     ? `<img src="${esc(S.photo)}" alt="Kosta Schriever met camera">`
     : `<div class="me__ph"><b>Jouw foto</b><span>uitgeknipt, met camera</span></div>`;
 
-  const words = ['Filmen', 'Editen', 'Scripts', 'Shotlists', 'Thumbnails', 'YouTube', 'Long-form', 'Shorts', 'Reels', 'Podcasts'];
-  const tapeHtml = words.map(w => `<span>${w} <i>✦</i></span>`).join('');
-  $('#tape').innerHTML = tapeHtml + tapeHtml;
+  document.querySelectorAll('.tape__row').forEach(row => {
+    const html = row.dataset.words.split(',').map(w => `<span>${esc(w)}<i>✦</i></span>`).join('');
+    row.innerHTML = html.repeat(4);
+  });
 
   /* ---------- Showreel ---------- */
   const reel = S.showreel || {};
@@ -58,28 +57,71 @@
     mountVideo(reelBox, { id: reel.id, title: 'Showreel', empty: 'Showreel volgt' });
   }
 
+  /* ---------- Werk: tabbladen ---------- */
+  const resets = { long: [], break: [] };
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const selectTab = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      $('#' + t.getAttribute('aria-controls')).hidden = !on;
+    });
+    Object.values(resets).flat().forEach(r => r());
+    $('#addr').textContent = tab.textContent.toLowerCase();
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
   /* ---------- Long-form ---------- */
   const lf = S.longform || [];
   $('#longform').innerHTML = lf.map((v, i) => {
     const st = secs(v.start), en = secs(v.end);
-    const seg = st != null && en != null ? `Beste stukje · ${dur(en - st)}` : 'Beste stukje';
+    const seg = st != null && en != null ? `beste stukje · ${dur(en - st)}` : 'beste stukje';
     const full = v.id ? `https://www.youtube.com/watch?v=${esc(v.id)}${st ? '&t=' + st + 's' : ''}` : '';
     return `
-    <article class="card${i === 0 ? ' card--feat' : ''}${v.own ? ' card--own' : ''} reveal">
+    <article class="card${i === 0 ? ' card--feat' : ''}${v.own ? ' card--own' : ''}">
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
       <div class="card__vid"><span class="seg">${seg}</span></div>
       <div class="card__body">
         ${v.client ? `<span class="client">${esc(v.client)}</span>` : ''}
         <h3>${esc(v.title)}</h3>
         ${v.note ? `<p>${esc(v.note)}</p>` : ''}
-        ${v.own ? '<p class="own-note">↳ van mijn eigen kanaal, <a href="#youtube">meer daarover hieronder</a></p>' : ''}
+        ${v.own ? '<p class="own-note">↳ van mijn eigen kanaal! <a href="#kanaal">meer daarover</a></p>' : ''}
         ${full ? `<a class="full" href="${full}" target="_blank" rel="noopener">Bekijk de volledige video ↗</a>` : '<span class="full" aria-disabled="true">Link naar volledige video volgt</span>'}
       </div>
     </article>`;
   }).join('');
   document.querySelectorAll('#longform .card__vid').forEach((box, i) => {
     const v = lf[i];
-    mountVideo(box, { id: v.id, start: secs(v.start), end: secs(v.end), clip: v.clip, title: v.title });
+    resets.long.push(mountVideo(box, { id: v.id, start: secs(v.start), end: secs(v.end), clip: v.clip, title: v.title }));
+  });
+
+  /* ---------- Breakdowns ---------- */
+  const bd = S.breakdowns || [];
+  const fakeTimeline = () => {
+    const tracks = [
+      ['#6C6CF0', [3, 5, 2, 4, 6, 3]], ['#5AB783', [0, 2, 1, 0, 3, 0, 2, 1]], ['#E0B341', [8, 2, 6, 4]], ['#3BB0C9', [12, 0, 7]],
+    ];
+    return `<div class="tl-ph">${tracks.map(([c, ws]) => `<div style="--c:${c}">${ws.map((w, j) => `<i class="${j % 2 && c === '#5AB783' ? 'gap' : ''}" style="--w:${w || 1}"></i>`).join('')}</div>`).join('')}<p>hier komt een screenshot van je tijdlijn</p></div>`;
+  };
+  $('#breakdowns').innerHTML = bd.map(b => `
+    <article class="bd__item">
+      <div class="bd__head">${b.client ? `<span class="client">${esc(b.client)}</span>` : ''}<h3>${esc(b.title)}</h3>${b.note ? `<p>${esc(b.note)}</p>` : ''}</div>
+      <div class="bd__vid" data-k="raw"><span class="bd__lab bd__lab--raw">Ruw</span></div>
+      <div class="bd__vid" data-k="final"><span class="bd__lab bd__lab--fin">Final</span></div>
+      <div class="bd__tl"><span class="bd__lab">Tijdlijn</span>${b.timeline ? `<img src="${esc(b.timeline)}" alt="Tijdlijn van ${esc(b.title)} in Premiere Pro" loading="lazy">` : fakeTimeline()}</div>
+    </article>`).join('');
+  document.querySelectorAll('.bd__item').forEach((el, i) => {
+    el.querySelectorAll('.bd__vid').forEach(box => {
+      const v = bd[i][box.dataset.k] || {};
+      resets.break.push(mountVideo(box, { id: v.id, start: secs(v.start), end: secs(v.end), clip: v.clip, title: bd[i].title, empty: box.dataset.k === 'raw' ? 'Ruw materiaal' : 'Eindresultaat' }));
+    });
   });
 
   /* ---------- Shorts ---------- */
@@ -107,37 +149,68 @@
   const shortNow = $('#shortNow'), shortNum = $('#shortNum');
   const showShort = i => {
     const v = sh[i]; if (!v) return;
-    shortNow.innerHTML = `${v.client ? `<span class="client">${esc(v.client)}</span>` : ''}<strong>${esc(v.title)}</strong>${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
+    shortNow.innerHTML = `${v.client ? `<span class="client${v.own ? ' own' : ''}">${esc(v.client)}</span>` : ''}<strong>${esc(v.title)}</strong>${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
     shortNum.textContent = i + 1;
   };
 
   /* ---------- Eigen kanaal ---------- */
   const ch = S.channel || {};
-  if (ch.name) $('#chName').textContent = $('#chName2').textContent = ch.name;
+  if (ch.name) $('#chName').textContent = ch.name;
+  if (ch.logo) { const lg = $('#chLogo'); lg.src = ch.logo; lg.hidden = false; }
   $('#chStats').innerHTML = (ch.stats || []).filter(s => s.value).map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
   $('#sponsors').innerHTML = (ch.sponsors || []).map(s => `<li>${esc(s)}</li>`).join('');
-  if (!(ch.sponsors || []).length) $('.chcard__label').remove();
+  if (!(ch.sponsors || []).length) $('.studio__label').remove();
   $('#chLinks').innerHTML = [['YouTube', ch.youtube], ['Instagram', ch.instagram]].filter(([, u]) => u)
-    .map(([n, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+    .map(([n, u]) => `<a class="btn btn--sm" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
 
   /* ---------- Over mij ---------- */
+  $('#passPhoto').innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="">` : 'jouw<br>pasfoto';
   $('#exp').innerHTML = (S.experience || []).map(j => `
-    <div class="job"><div class="job__top"><strong>${esc(j.org)}</strong><span class="period">${esc(j.period)}</span></div>
-    <p>${esc(j.role)}</p><ul class="chips">${(j.items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  const chips = (sel, arr) => { $(sel).innerHTML = (arr || []).map(x => `<li>${esc(x)}</li>`).join(''); };
-  chips('#cams', S.cameras); chips('#lenses', S.lenses); chips('#soft', S.software);
+    <div class="ticket">
+      <div class="ticket__stub"><b>${esc(j.org)}</b><span>${esc(j.period)}</span></div>
+      <div class="ticket__main"><p>${esc(j.role)}</p><ul>${(j.items || []).map(x => `<li${/new york/i.test(x) ? ' class="hot"' : ''}>${/new york/i.test(x) ? '✈ ' : ''}${esc(x)}</li>`).join('')}</ul></div>
+    </div>`).join('');
+  const abbr = { 'Premiere Pro': 'Pr', 'After Effects': 'Ae', 'Photoshop': 'Ps', 'Lightroom': 'Lr', 'Notion': 'N' };
+  const rot = i => `--r:${[-4, 3, -2, 5, -3, 2][i % 6]}deg`;
+  let gi = 0;
+  $('#gear').innerHTML = [
+    ...(S.cameras || []).map(x => `<li class="cam" style="${rot(gi++)}">📷 ${esc(x)}</li>`),
+    ...(S.lenses || []).map(x => `<li class="lens" style="${rot(gi++)}">${esc(x)}</li>`),
+    ...(S.software || []).map(x => `<li class="soft" style="${rot(gi++)}"><b>${abbr[x] || esc(x.slice(0, 2))}</b>${esc(x)}</li>`),
+  ].join('');
 
   /* ---------- Contact ---------- */
-  const mail = $('#mail'); mail.textContent = S.email || ''; mail.href = 'mailto:' + (S.email || '');
+  const email = S.email || '';
+  $('#mailTo').textContent = email;
+  const ml = $('#mailLink'); ml.textContent = email; ml.href = 'mailto:' + email;
+  $('#mailForm').addEventListener('submit', e => {
+    e.preventDefault();
+    location.href = `mailto:${email}?subject=${encodeURIComponent($('#mailSubj').value)}&body=${encodeURIComponent($('#mailBody').value)}`;
+  });
   if (S.whatsapp) { const wa = $('#wa'); wa.hidden = false; wa.href = 'https://wa.me/' + encodeURIComponent(S.whatsapp); }
   $('#socials').innerHTML = (S.socials || []).map(s => s.url
     ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a></li>`
     : `<li><a>${esc(s.name)}</a></li>`).join('');
   $('#jaar').textContent = new Date().getFullYear();
 
+  /* ---------- Stickers verslepen ---------- */
+  document.querySelectorAll('.drag').forEach(el => {
+    let sx, sy, ox = 0, oy = 0;
+    el.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      sx = e.clientX - ox; sy = e.clientY - oy; el.setPointerCapture(e.pointerId); el.classList.add('grabbing');
+    });
+    el.addEventListener('pointermove', e => {
+      if (!el.classList.contains('grabbing')) return;
+      ox = e.clientX - sx; oy = e.clientY - sy; el.style.translate = `${ox}px ${oy}px`;
+    });
+    const up = () => el.classList.remove('grabbing');
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  });
+
   /* ---------- Verschijnen bij scrollen ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.querySelectorAll('.card, .bd__item, .ticket, .know li, .studio-wrap, .lanyard, .mailwin').forEach(el => { if (!RM) { el.classList.add('reveal'); io.observe(el); } });
 
   /* ---------- Scroll: topbar + telefoon ---------- */
   const top = $('.top');
