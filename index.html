@@ -3,160 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kosta Schriever — Video Editor</title>
-  <meta name="description" content="Kosta Schriever, video editor voor YouTube, Shorts, Reels en campagnes.">
-  <meta property="og:title" content="Kosta Schriever — Video Editor">
-  <meta property="og:description" content="Video editor voor YouTube, Shorts, Reels en campagnes.">
-  <meta name="theme-color" content="#0a0a0c">
+  <title>Kosta Schriever — Videograaf &amp; Editor</title>
+  <meta name="description" content="Kosta Schriever: videograaf, editor en scriptwriter uit Amsterdam. Long-form, Shorts, thumbnails en YouTube-strategie.">
+  <meta property="og:title" content="Kosta Schriever — Videograaf & Editor">
+  <meta property="og:description" content="Ik film, edit en snap YouTube. Long-form, Shorts, scripts en thumbnails.">
+  <meta name="theme-color" content="#FFF8B9">
+  <link rel="preload" href="fonts/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#werk">Direct naar werk</a>
 
-  <header class="topbar">
-    <a href="#top" class="logo">KS<span>.</span></a>
-    <p class="avail" id="avail" hidden><i></i><span></span></p>
+  <header class="top">
+    <a href="#top" class="logo">Kosta<span>.</span></a>
     <nav>
       <a href="#werk">Werk</a>
       <a href="#shorts">Shorts</a>
+      <a href="#youtube">YouTube</a>
       <a href="#over">Over</a>
-      <a href="#werkwijze">Werkwijze</a>
       <a href="#contact" class="btn">Contact</a>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
-    <section class="pin hero" id="top">
-      <div class="sticky">
-        <div class="hero__text">
-          <p class="eyebrow">Video Editor · YouTube · Shorts · Ads</p>
-          <h1><span>Kosta</span><span>Schriever<i>.</i></span></h1>
-          <div class="hero__row">
-            <p class="lead">Ik monteer video's die blijven hangen. <em>Elke cut moet kloppen.</em></p>
-            <div class="cta"><a class="btn btn--lg" href="#werk">Bekijk werk</a><a class="btn btn--ghost btn--lg" href="#contact">Contact</a></div>
-          </div>
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <ul class="tags">
+          <li class="tag t1">Videograaf</li>
+          <li class="tag t2">Editor</li>
+          <li class="tag t3">Scriptwriter</li>
+        </ul>
+        <h1>Kosta<br>Schriever<span>.</span></h1>
+        <p class="lead">Ik film, ik edit en ik <mark>snap YouTube</mark>. Van shotlist tot thumbnail, long-form en Shorts.</p>
+        <div class="cta">
+          <a class="btn btn--lg" href="#werk">Bekijk mijn werk</a>
+          <a class="btn btn--lg btn--line" href="#contact">Neem contact op</a>
         </div>
-        <div class="reel">
-          <div class="reel__media" id="reelMedia"></div>
-          <div class="hud"><span class="rec">● REC</span><span class="tc" data-tc>00:00:00:00</span></div>
-          <button class="reel__sound" id="reelSound" hidden>▶ Bekijk met geluid</button>
-        </div>
-        <p class="hint">Scroll</p>
+        <p class="loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Amsterdam · student audiovisuele media</p>
+      </div>
+      <div class="hero__me">
+        <div class="me" id="me"></div>
+        <p class="note note--me">dit ben ik!<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M70 6 C 52 4, 22 14, 12 46 M12 46 l-3 -14 M12 46 l12 -7"/></svg></p>
+        <span class="star s1" aria-hidden="true">✦</span><span class="star s2" aria-hidden="true">✦</span>
       </div>
     </section>
 
-    <!-- KLANTEN + CIJFERS -->
-    <section class="proof" aria-label="Klanten en resultaten">
-      <p class="eyebrow">Gewerkt voor</p>
-      <div class="marquee"><div class="marquee__row" id="clients"></div></div>
-      <dl class="stats" id="stats"></dl>
+    <!-- TAPE -->
+    <div class="tape" aria-hidden="true"><div class="tape__row" id="tape"></div></div>
+
+    <!-- SHOWREEL -->
+    <section class="wrap reel" id="reel">
+      <div class="reel__frame" id="reelBox"></div>
+      <p class="note note--reel">druk op play ↗</p>
     </section>
 
-    <!-- WERK: Premiere-tijdlijn -->
-    <section class="pin work fade-out" id="werk">
-      <div class="sticky">
-        <div class="work__head">
-          <div><p class="eyebrow">Sequence 01 · Geselecteerd werk</p><h2>Werk</h2></div>
-          <p class="tc big-tc" id="workTc">00:00:00:00</p>
-        </div>
-        <div class="tl">
-          <div class="tl__labels"><span></span><span>V2</span><span>V1</span><span>A1</span></div>
-          <div class="tl__view">
-            <div class="tl__track" id="workTrack"></div>
-            <div class="tl__ph"></div>
-          </div>
-        </div>
-        <div class="work__meta" id="workMeta" aria-live="polite"></div>
+    <!-- WAT IK DOE -->
+    <section class="wrap" id="doe">
+      <h2 class="h2">Wat ik <span class="hand">allemaal</span> doe</h2>
+      <div class="services">
+        <article class="svc reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span><h3>Filmen</h3><p>A- en B-roll op locatie, bij events en launches. Licht, geluid en beeld in één.</p></article>
+        <article class="svc reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></span><h3>Editen</h3><p>Long-form, podcasts, Shorts en Reels. Tempo, ritme en een verhaal dat blijft hangen.</p></article>
+        <article class="svc reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></span><h3>Script &amp; shotlist</h3><p>Ik denk mee vóór de opname: script, shotlist en planning, zodat de draaidag klopt.</p></article>
+        <article class="svc reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg></span><h3>Thumbnails &amp; YouTube</h3><p>Titels, thumbnails, intro's en metadata. Zo wordt je video ook echt gevonden.</p></article>
       </div>
+    </section>
+
+    <!-- LONG-FORM -->
+    <section class="wrap" id="werk">
+      <div class="head">
+        <h2 class="h2">Long-form</h2>
+        <p class="sub">Je hoeft niet de hele video te kijken. Hier zie je steeds <b>het beste stukje</b>. Wil je meer? Klik door naar de volledige video.</p>
+      </div>
+      <div class="lf" id="longform"></div>
     </section>
 
     <!-- SHORTS: telefoon -->
-    <section class="pin shorts fade-out" id="shorts">
+    <section class="shorts" id="shorts">
       <div class="sticky">
-        <div class="shorts__bg" id="shortsBg"></div>
         <div class="shorts__info">
-          <p class="eyebrow">Verticaal · 9:16</p>
-          <h2>Shorts</h2>
-          <p class="shorts__pitch">Hook in 2 seconden. <em>Retentie tot de laatste frame.</em></p>
-          <ol class="shorts__list" id="shortsList"></ol>
+          <h2 class="h2">Shorts &amp; Reels</h2>
+          <p class="sub">Hook in de eerste 2 seconden, captions die meelezen, en een tempo dat je niet laat wegswipen.</p>
+          <div class="shorts__now" id="shortNow" aria-live="polite"></div>
+          <div class="arrows"><button id="shortPrev" aria-label="Vorige short">↑</button><span class="count"><b id="shortNum">1</b>/<span id="shortTot">1</span></span><button id="shortNext" aria-label="Volgende short">↓</button></div>
         </div>
-        <div class="phone" id="phone">
+        <div class="phone">
           <div class="phone__screen">
             <div class="phone__bars" id="shortBars"></div>
             <div class="phone__feed" id="shortsFeed"></div>
-            <div class="hearts" id="hearts"></div>
           </div>
         </div>
-        <div class="shorts__side">
-          <p class="counter"><b id="shortNum">01</b><span> / <span id="shortTot">01</span></span></p>
-          <p class="views" id="shortViews"></p>
-          <div class="arrows"><button id="shortPrev" aria-label="Vorige short">↑</button><button id="shortNext" aria-label="Volgende short">↓</button></div>
-        </div>
+        <p class="note note--phone">scroll om te swipen ↓</p>
       </div>
     </section>
 
-    <!-- OVER MIJ -->
-    <section class="section" id="over">
+    <!-- YOUTUBE / EIGEN KANAAL -->
+    <section class="wrap" id="youtube">
+      <div class="yt">
+        <div class="yt__text">
+          <p class="kicker">Mijn eigen kanaal</p>
+          <h2 class="h2">Ik snap hoe YouTube <span class="hand">werkt</span>.</h2>
+          <p>Naast mijn werk bij Bright run ik mijn eigen kanaal, <b id="chName">KostaWorks FDM</b>. Alles doe ik zelf: idee, script, filmen, editen, thumbnail, titel en upload. Het kanaal groeit in zijn niche, en die kennis neem ik mee naar elk bedrijf waarvoor ik werk.</p>
+          <ul class="know">
+            <li><b>Packaging:</b> titel en thumbnail die samen nieuwsgierig maken.</li>
+            <li><b>Hook &amp; retentie:</b> de eerste 30 seconden en het tempo daarna.</li>
+            <li><b>Long-form + Shorts:</b> Shorts die nieuwe kijkers naar je lange video's sturen.</li>
+            <li><b>Metadata &amp; planning:</b> beschrijving, hoofdstukken en een vast uploadritme.</li>
+            <li><b>Brand-integraties:</b> sponsors die natuurlijk in de video passen.</li>
+          </ul>
+        </div>
+        <aside class="chcard reveal">
+          <div class="chcard__top"><span class="avatar">KW</span><div><strong id="chName2">KostaWorks FDM</strong><span>@kostaworks_fdm</span></div></div>
+          <dl class="stats" id="chStats"></dl>
+          <p class="chcard__label">Samengewerkt met</p>
+          <ul class="sponsors" id="sponsors"></ul>
+          <div class="chcard__links" id="chLinks"></div>
+          <p class="note note--ch">eigen niche,<br>echte groei ✦</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ERVARING + GEAR -->
+    <section class="wrap" id="over">
       <div class="about">
-        <div class="about__photo" data-prog><div class="ph"><img alt="Portret van Kosta Schriever" data-src="img/portret.jpg"><span class="placeholder"><b>Portret volgt</b></span></div></div>
-        <div class="about__text">
-          <p class="eyebrow">Over mij</p>
-          <p class="big fill" data-prog>Hoi, ik ben Kosta. Video editor met oog voor ritme, timing en verhaal.</p>
-          <p class="fill" data-prog>Schrijf hier een paar zinnen over jezelf: hoe je begonnen bent, voor wie je werkt en wat jouw stijl is. Kort en persoonlijk werkt het best.</p>
-          <h3>Tools</h3>
-          <ul class="tools" id="tools"></ul>
+        <div class="about__col">
+          <h2 class="h2">Over <span class="hand">mij</span></h2>
+          <p class="big">Hoi! Ik ben Kosta, videograaf en editor uit Amsterdam. Ik studeer audiovisuele media en loop al ruim een jaar stage bij Bright.</p>
+          <p>Ik werk redactioneel én commercieel: van een productlaunch in New York tot een podcast of een snelle Short. Ik vind het mooiste als ik een video van begin tot eind kan maken, van eerste idee en script tot de laatste cut en de thumbnail.</p>
+          <div class="exp" id="exp"></div>
+        </div>
+        <div class="about__col gear reveal">
+          <h3>Mijn gear</h3>
+          <div class="gear__grp"><p>Camera's</p><ul class="chips" id="cams"></ul></div>
+          <div class="gear__grp"><p>Lenzen</p><ul class="chips" id="lenses"></ul></div>
+          <div class="gear__grp"><p>Software</p><ul class="chips" id="soft"></ul></div>
+          <p class="gear__foot">Workflow op MacBook en Windows-pc, planning en metadata in Notion.</p>
         </div>
       </div>
     </section>
-
-    <!-- WERKWIJZE & TARIEVEN -->
-    <section class="pin how" id="werkwijze">
-      <div class="sticky">
-        <div class="how__head"><p class="eyebrow">Werkwijze &amp; tarieven</p><h2>Zo werken <em>we samen.</em></h2></div>
-        <div class="steps">
-          <div class="steps__track" id="steps"></div>
-          <div class="steps__ph" id="stepsPh"></div>
-        </div>
-        <div class="services" id="services"></div>
-      </div>
-    </section>
-
-    <!-- FOTO'S -->
-    <section class="pin photos" id="fotos">
-      <div class="sticky">
-        <div class="pgrid" id="pgrid"></div>
-        <h2 class="photos__title">Foto's</h2>
-      </div>
-    </section>
-    <div class="section photos-more" id="photosMore"></div>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact" data-prog>
-      <p class="eyebrow">Contact</p>
-      <h2 class="contact__big">Laten we iets<br>moois <em>maken.</em></h2>
-      <a class="mail" id="mail" href="#"></a>
-      <div class="contact__row">
-        <a class="btn btn--lg" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a>
-        <p class="resp" id="resp"></p>
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="kicker">Contact</p>
+        <h2 class="contact__big">Zullen we iets <span class="hand">moois</span> maken?</h2>
+        <a class="mail" id="mail" href="#"></a>
+        <div class="contact__row">
+          <a class="btn btn--lg btn--inv" id="wa" hidden target="_blank" rel="noopener">WhatsApp mij</a>
+          <ul class="socials" id="socials"></ul>
+        </div>
+        <footer>© <span id="jaar"></span> Kosta Schriever · kostaschriever.nl</footer>
       </div>
-      <ul class="socials" id="socials"></ul>
-      <footer>© <span id="jaar"></span> Kosta Schriever · kostaschriever.nl</footer>
     </section>
   </main>
-
-  <!-- Vaste Premiere-tijdlijn onderin -->
-  <div class="seq" id="seq">
-    <p class="tc seq__tc" data-tc>00:00:00:00</p>
-    <div class="seq__tracks" id="seqTracks" role="slider" tabindex="0" aria-label="Pagina-tijdlijn: sleep of gebruik de pijltjestoetsen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <div class="seq__row" id="seqV"></div>
-      <div class="seq__row seq__row--a" id="seqA"></div>
-      <div class="seq__ph"></div>
-    </div>
-  </div>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" hidden><img alt=""><button aria-label="Sluiten">×</button></div>
 
   <script src="content.js"></script>
   <script src="script.js"></script>

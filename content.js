@@ -1,89 +1,67 @@
 /* ============================================================
    INHOUD VAN DE SITE: hier pas je alles aan.
+
    YouTube-ID = het stukje na "watch?v=" of na "/shorts/".
-   Laat een veld leeg ('') en het wordt netjes verborgen
-   of als "volgt" getoond.
+   Tijden (start/end) schrijf je als '1:23' (minuut:seconde).
+   Laat een veld leeg ('') en het wordt verborgen of als
+   "volgt" getoond. Vul bij cijfers alleen echte waarden in.
    ============================================================ */
 window.SITE = {
-  // Beschikbaarheid (toont een groen bolletje bovenin). Leeg = verbergen.
-  availability: 'Beschikbaar vanaf januari',
+  // Je uitgeknipte foto (PNG met transparante achtergrond), bijv. 'img/kosta.png'
+  photo: '',
 
-  // SHOWREEL
-  // showreelFile: eigen mp4 in de map video/ (speelt automatisch, zonder geluid, in een loop).
-  //               Bijv. 'video/showreel.mp4'. Houd hem kort (15-30 sec) en klein (< 8 MB).
-  // showreel:     YouTube-ID van de volledige showreel (knop "Bekijk met geluid").
-  showreelFile: '',
-  showreel: '',
+  // SHOWREEL: YouTube-ID en/of een eigen kort mp4-bestand in video/ (speelt zonder geluid)
+  showreel: { id: '', file: '' },
 
-  // Klanten / kanalen waarvoor je werkte (tekst of logo-bestand in img/)
-  clients: [
-    { name: 'Klant 1', logo: '' },
-    { name: 'Klant 2', logo: '' },
-    { name: 'Klant 3', logo: '' },
-    { name: 'Klant 4', logo: '' },
-    { name: 'Klant 5', logo: '' },
-    { name: 'Klant 6', logo: '' },
+  // LONG-FORM: alleen je beste segment. Bezoekers kunnen doorklikken naar de hele video.
+  // own: true = video van je eigen kanaal (krijgt een sticker + uitleg).
+  longform: [
+    { id: '', start: '', end: '', clip: '', title: 'Titel van je trotste video', client: 'Bright', note: 'Waarom je hier trots op bent, in één zin.', own: false },
+    { id: '', start: '', end: '', clip: '', title: 'Tweede video', client: 'Bright', note: 'Wat je deed: filmen, editen, script?', own: false },
+    { id: '', start: '', end: '', clip: '', title: 'Video van KostaWorks FDM', client: 'KostaWorks FDM', note: 'Eigen kanaal: van idee tot upload alles zelf gedaan.', own: true },
+    { id: '', start: '', end: '', clip: '', title: 'Derde video', client: 'Bright', note: '', own: false },
   ],
 
-  // Kerncijfers. Vul alleen echte cijfers in; laat value leeg om te verbergen.
-  stats: [
-    { value: '', label: 'views gegenereerd' },
-    { value: '', label: 'video\'s gemonteerd' },
-    { value: '', label: 'jaar ervaring' },
-  ],
-
-  // Horizontale video's (16:9). result = 1 regel resultaat, bijv. '1,2M views · +18% CTR'
-  videos: [
-    { id: '', title: 'Project titel', client: 'Klant', type: 'Commercial', result: '' },
-    { id: '', title: 'Project titel', client: 'Klant', type: 'YouTube', result: '' },
-    { id: '', title: 'Project titel', client: 'Klant', type: 'Muziekvideo', result: '' },
-    { id: '', title: 'Project titel', client: 'Klant', type: 'Aftermovie', result: '' },
-  ],
-
-  // Verticale video's (9:16): Shorts, Reels, TikToks. views = bijv. '850K'
+  // SHORTS / REELS (verticaal). own: true = van je eigen kanaal.
   shorts: [
-    { id: '', title: 'Short 1', views: '' },
-    { id: '', title: 'Short 2', views: '' },
-    { id: '', title: 'Short 3', views: '' },
-    { id: '', title: 'Short 4', views: '' },
+    { id: '', title: 'Short 1', client: 'Bright', views: '', own: false },
+    { id: '', title: 'Short 2', client: 'Bright', views: '', own: false },
+    { id: '', title: 'Short van KostaWorks FDM', client: 'KostaWorks FDM', views: '', own: true },
+    { id: '', title: 'Short 4', client: 'Bright', views: '', own: false },
   ],
 
-  // Diensten & tarieven. price leeg = "Op aanvraag".
-  services: [
-    { name: 'YouTube long-form', text: 'Montage, pacing, captions, sound design en thumbnail-momenten.', price: '', unit: 'per video' },
-    { name: 'Shorts, Reels & TikTok', text: 'Sterke hook in de eerste 2 seconden, snelle cuts, captions en zooms.', price: '', unit: 'per short' },
-    { name: 'Ads & campagnes', text: 'Social ads en campagnevideo\'s in alle formaten (16:9, 9:16, 1:1, 4:5).', price: '', unit: 'per project' },
+  // EIGEN KANAAL
+  channel: {
+    name: 'KostaWorks FDM',
+    youtube: '',            // bijv. 'https://www.youtube.com/@kostaworks_fdm'
+    instagram: '',          // bijv. 'https://www.instagram.com/kostaworks_fdm'
+    stats: [                // alleen echte cijfers; leeg = verborgen
+      { value: '', label: 'abonnees' },
+      { value: '', label: 'views' },
+      { value: '', label: 'video\'s' },
+    ],
+    sponsors: ['PCBWay', 'Justway', 'Hozo Design'],
+  },
+
+  // ERVARING
+  experience: [
+    {
+      org: 'Bright', role: 'All-round videograaf & editor (stage)', period: 'ruim 1 jaar · lopend',
+      items: ['Bright TV', 'FAST-kanalen', 'YouTube long-form & Shorts', 'Pers- en productlaunches, o.a. op locatie in New York'],
+    },
   ],
 
-  // Werkwijze (stappen op de tijdlijn)
-  process: [
-    { step: 'Intake', text: 'Je stuurt je kanaal of briefing en de ruwe beelden.' },
-    { step: 'Eerste versie', text: 'Binnen 48 uur een eerste edit (shorts vaak dezelfde dag).' },
-    { step: 'Feedback', text: '2 revisierondes inbegrepen.' },
-    { step: 'Oplevering', text: 'Export in alle formaten die je nodig hebt.' },
-  ],
+  // GEAR
+  cameras: ['Sony a7 IV', 'Sony ZV-E10 II'],
+  lenses: ['Tamron 17-70mm f/2.8', '16-50mm'],
+  software: ['Premiere Pro', 'After Effects', 'Photoshop', 'Lightroom', 'Notion'],
 
-  // Foto's: zet bestanden in de map img/ en vul de naam in, bijv. 'img/foto1.jpg'
-  // De eerste 5 komen in de zoom-animatie (de 2e is de grote middelste), de rest eronder.
-  photos: [
-    { src: '', alt: 'Foto 1' },
-    { src: '', alt: 'Foto 2' },
-    { src: '', alt: 'Foto 3' },
-    { src: '', alt: 'Foto 4' },
-    { src: '', alt: 'Foto 5' },
-  ],
-
-  // Software / tools
-  tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'CapCut', 'Photoshop'],
-
-  // Contact
+  // CONTACT
   email: 'hallo@kostaschriever.nl',
-  whatsapp: '',         // internationaal, zonder + of spaties, bijv. '31612345678'
-  responseTime: 'Reactie binnen 24 uur',
+  whatsapp: '',             // internationaal, zonder + of spaties, bijv. '31612345678'
   socials: [
-    { name: 'YouTube',   url: '' },
-    { name: 'Instagram', url: '' },
-    { name: 'TikTok',    url: '' },
     { name: 'LinkedIn',  url: '' },
+    { name: 'Instagram', url: '' },
+    { name: 'YouTube',   url: '' },
   ],
 };

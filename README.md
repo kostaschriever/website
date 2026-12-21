@@ -4,29 +4,21 @@ Statische portfoliosite (video editor), gehost via GitHub Pages. Geen build-stap
 
 ## Inhoud aanpassen
 Bijna alles staat in **`content.js`**:
-- **Showreel:** `showreelFile` (eigen mp4 in `video/`, speelt automatisch zonder geluid) en/of `showreel` (YouTube-ID).
-- **Video's / Shorts:** vul bij `id` het YouTube-ID in (het stukje na `watch?v=` of na `/shorts/`). Optioneel `result` en `views`.
-- **Klanten, cijfers, diensten & tarieven, werkwijze, foto's, tools, contact, WhatsApp, socials.**
-- Lege velden worden verborgen of als "volgt" getoond. Vul bij cijfers en resultaten alleen echte waarden in.
+- **Foto:** `photo` = uitgeknipte PNG van jezelf (transparante achtergrond), bijv. `img/kosta.png`.
+- **Showreel:** YouTube-ID en/of een kort eigen mp4-bestand in `video/` (speelt automatisch zonder geluid).
+- **Long-form:** per video het YouTube-ID plus `start` en `end` van je beste stukje (bijv. `'2:10'` en `'2:55'`). Bezoekers zien alleen dat stukje en kunnen doorklikken naar de hele video. Optioneel `clip`: een kort mp4-bestand dat stil afspeelt als het in beeld komt. `own: true` = video van je eigen kanaal.
+- **Shorts:** YouTube-ID's van je Shorts, met `own: true` voor je eigen kanaal.
+- **Eigen kanaal, ervaring, gear, contact.** Vul bij cijfers alleen echte waarden in; lege velden worden verborgen.
 
-Teksten zoals de intro en "Over mij" staan in `index.html`.
-Foto's gaan in `img/`. Een portret met de naam `img/portret.jpg` verschijnt vanzelf bij "Over mij".
+Teksten (intro, "Over mij", "Ik snap YouTube") staan in `index.html`.
 
 ## Lokaal bekijken
 ```bash
 python3 -m http.server 8000
 ```
-Open daarna http://localhost:8000 (dubbelklikken op index.html werkt niet voor de lettertypes).
+Open daarna http://localhost:8000.
 
-## Animaties
-- Vaste Premiere-tijdlijn onderin: toont de scroll-voortgang als timecode; klikken of slepen spoelt door de pagina.
-- Hero: de showreel groeit tot schermvullend.
-- Werk: clips schuiven langs de afspeelkop, met een rustpunt op elke clip.
-- Shorts: swipen door een telefoon, met voortgangsbalkjes, likes en hartjes.
-- Foto's: zoomen uit van één foto naar een raster.
-- Bij "verminderde beweging" in het besturingssysteem staan alle animaties uit.
-
-Lettertypes: Inter en Instrument Serif, lokaal gehost (SIL Open Font License).
+Lettertypes: Poppins, Inter en Caveat, lokaal gehost (SIL Open Font License).
 
 ## GitHub Pages aanzetten
 Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
