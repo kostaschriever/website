@@ -58,7 +58,7 @@ window.SITE = {
   experience: [
     {
       org: 'Bright', role: 'All-round videograaf & editor (stage)', period: 'ruim 1 jaar · lopend',
-      items: ['Bright TV', 'FAST-kanalen', 'YouTube long-form & Shorts', 'Pers- en productlaunches, o.a. op locatie in New York'],
+      items: ['Bright TV', 'FAST-kanalen', 'YouTube long-form & Shorts'],
     },
   ],
 
