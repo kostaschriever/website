@@ -2,10 +2,11 @@
 
 Statische portfoliosite, gehost via GitHub Pages.
 
-## Video toevoegen
-In `index.html` een `<figure>` kopiëren en `data-id` vervangen door het YouTube-ID:
-- Horizontaal (16:9): class `video video--wide`
-- Verticaal / Shorts (9:16): class `video video--tall`
+## Inhoud aanpassen
+- **Video's, Shorts, foto's, tools, e-mail en socials:** allemaal in `content.js`.
+  Vul bij `id` het YouTube-ID in (het stukje na `watch?v=` of na `/shorts/`).
+- **Teksten** (intro, over mij): in `index.html`.
+- **Foto's:** zet ze in de map `img/`. Een portretfoto met de naam `img/portret.jpg` verschijnt vanzelf bij "Over mij".
 
 ## GitHub Pages aanzetten
 Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.

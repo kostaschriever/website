@@ -3,53 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kosta Schriever — Portfolio</title>
-  <meta name="description" content="Portfolio van Kosta Schriever">
+  <title>Kosta Schriever — Video Editor</title>
+  <meta name="description" content="Kosta Schriever, video editor. Portfolio met video's, shorts en foto's.">
+  <meta property="og:title" content="Kosta Schriever — Video Editor">
+  <meta property="og:description" content="Portfolio met video's, shorts en foto's.">
+  <meta name="theme-color" content="#0b0b0d">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <p class="eyebrow">Portfolio</p>
-    <h1>Kosta Schriever</h1>
-    <p class="lead">Korte introductie over jezelf. Wat je maakt, voor wie, en waarom.</p>
+  <header class="topbar">
+    <a href="#top" class="logo">KS<span>.</span></a>
     <nav>
-      <a href="#horizontaal">Video's</a>
-      <a href="#verticaal">Shorts</a>
-      <a href="#contact">Contact</a>
+      <a href="#over">Over</a>
+      <a href="#werk">Werk</a>
+      <a href="#shorts">Shorts</a>
+      <a href="#fotos">Foto's</a>
+      <a href="#contact" class="btn btn--small">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <!-- HORIZONTALE VIDEO'S (16:9)
-         Vervang VIDEO_ID door het ID uit de YouTube-link:
-         https://www.youtube.com/watch?v=XXXXXXXXXXX  ->  XXXXXXXXXXX -->
-    <section id="horizontaal">
-      <h2>Video's</h2>
-      <div class="grid grid--wide">
-        <figure class="video video--wide" data-id="VIDEO_ID"><figcaption>Titel video 1</figcaption></figure>
-        <figure class="video video--wide" data-id="VIDEO_ID"><figcaption>Titel video 2</figcaption></figure>
+  <section class="hero" id="top">
+    <p class="eyebrow">Portfolio — 2026</p>
+    <h1>Kosta<br>Schriever<span class="dot">.</span></h1>
+    <div class="hero__row">
+      <p class="role">Video Editor</p>
+      <p class="lead">Ik monteer video's die blijven hangen. Van YouTube en Shorts tot commercials en aftermovies.</p>
+    </div>
+    <div class="video video--wide showreel" data-id="" data-title="Showreel"></div>
+    <p class="label">▶ Showreel</p>
+  </section>
+
+  <section class="section" id="over">
+    <div class="section__head"><span class="num">01</span><h2>Over mij</h2></div>
+    <div class="about">
+      <div class="about__photo"><img src="" alt="Portret van Kosta Schriever" data-src="img/portret.jpg"><span>Foto volgt</span></div>
+      <div class="about__text">
+        <p class="big">Hoi, ik ben Kosta. Video editor met oog voor ritme, timing en verhaal.</p>
+        <p>Schrijf hier een paar zinnen over jezelf: hoe je begonnen bent, wat voor projecten je doet, en wat jouw stijl is. Kort en persoonlijk werkt het best.</p>
+        <h3>Tools</h3>
+        <ul class="tools" id="tools"></ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- VERTICALE VIDEO'S (9:16, YouTube Shorts)
-         https://www.youtube.com/shorts/XXXXXXXXXXX  ->  XXXXXXXXXXX -->
-    <section id="verticaal">
-      <h2>Shorts</h2>
-      <div class="grid grid--tall">
-        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 1</figcaption></figure>
-        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 2</figcaption></figure>
-        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 3</figcaption></figure>
-      </div>
-    </section>
+  <section class="section" id="werk">
+    <div class="section__head"><span class="num">02</span><h2>Werk</h2></div>
+    <div class="grid grid--wide" id="videos"></div>
+  </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Mail of socials hier. <a href="https://www.youtube.com/">YouTube</a></p>
-    </section>
-  </main>
+  <section class="section" id="shorts">
+    <div class="section__head"><span class="num">03</span><h2>Shorts</h2><p class="sub">Verticaal · 9:16</p></div>
+    <div class="grid grid--tall" id="shortsGrid"></div>
+  </section>
 
-  <footer>© <span id="jaar"></span> Kosta Schriever</footer>
+  <section class="section" id="fotos">
+    <div class="section__head"><span class="num">04</span><h2>Foto's</h2></div>
+    <div class="photos" id="photos"></div>
+  </section>
 
+  <section class="section contact" id="contact">
+    <div class="section__head"><span class="num">05</span><h2>Contact</h2></div>
+    <p class="big">Project in gedachten? Laten we iets moois maken.</p>
+    <a class="mail" id="mail" href="#"></a>
+    <ul class="socials" id="socials"></ul>
+  </section>
+
+  <footer>© <span id="jaar"></span> Kosta Schriever · kostaschriever.nl</footer>
+
+  <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Sluiten">×</button></div>
+
+  <script src="content.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
