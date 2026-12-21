@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kosta Schriever — Portfolio</title>
+  <meta name="description" content="Portfolio van Kosta Schriever">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Kosta Schriever</h1>
+    <p class="lead">Korte introductie over jezelf. Wat je maakt, voor wie, en waarom.</p>
+    <nav>
+      <a href="#horizontaal">Video's</a>
+      <a href="#verticaal">Shorts</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HORIZONTALE VIDEO'S (16:9)
+         Vervang VIDEO_ID door het ID uit de YouTube-link:
+         https://www.youtube.com/watch?v=XXXXXXXXXXX  ->  XXXXXXXXXXX -->
+    <section id="horizontaal">
+      <h2>Video's</h2>
+      <div class="grid grid--wide">
+        <figure class="video video--wide" data-id="VIDEO_ID"><figcaption>Titel video 1</figcaption></figure>
+        <figure class="video video--wide" data-id="VIDEO_ID"><figcaption>Titel video 2</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- VERTICALE VIDEO'S (9:16, YouTube Shorts)
+         https://www.youtube.com/shorts/XXXXXXXXXXX  ->  XXXXXXXXXXX -->
+    <section id="verticaal">
+      <h2>Shorts</h2>
+      <div class="grid grid--tall">
+        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 1</figcaption></figure>
+        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 2</figcaption></figure>
+        <figure class="video video--tall" data-id="VIDEO_ID"><figcaption>Short 3</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Mail of socials hier. <a href="https://www.youtube.com/">YouTube</a></p>
+    </section>
+  </main>
+
+  <footer>© <span id="jaar"></span> Kosta Schriever</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
