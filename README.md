@@ -28,6 +28,6 @@ AAAA-records (optioneel, IPv6):
 2606:50c0:8002::153
 2606:50c0:8003::153
 ```
-`www`: maak subdomein `www` aan en zet een CNAME naar `<jouw-github-gebruikersnaam>.github.io`.
+`www`: maak subdomein `www` aan en zet een CNAME naar `kostaschriever.github.io`.
 
 DNS-wijzigingen kunnen tot 24 uur duren.
