@@ -308,13 +308,19 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .short.on .acts span:first-child svg { fill: var(--red); }
 .short .sticker { top: 80px; right: 12px; font-size: .78rem; box-shadow: none; }
 /* Branded shorts: compact info-label bovenin de video */
-.snd { all: unset; cursor: var(--hand-cur); position: absolute; z-index: 6; left: 50%; top: 50%; translate: -50% -50%; padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font: 700 .85rem var(--sans); white-space: nowrap; backdrop-filter: blur(4px); transition: opacity .3s, top .3s, translate .3s; }
+.snd { all: unset; cursor: var(--hand-cur); position: absolute; z-index: 6; top: 62px; right: 10px; display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 6px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font: 400 .62rem var(--pixel); text-transform: uppercase; transition: transform .2s var(--spring); }
+.snd:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.snd:active { transform: translate(2px, 2px); box-shadow: none; }
 .snd:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.snd__on, .snd__play { display: none; }
-.short.sound .snd { top: auto; bottom: 120px; translate: -50% 0; opacity: .7; font-size: .72rem; padding: 4px 10px; }
-.short.sound .snd__on { display: inline; } .short.sound .snd__off { display: none; }
-.short.needs-tap .snd { top: 50%; bottom: auto; translate: -50% -50%; opacity: 1; font-size: .95rem; padding: 10px 16px; background: var(--red); }
-.short.needs-tap .snd__play { display: inline; } .short.needs-tap .snd__off, .short.needs-tap .snd__on { display: none; }
+.snd svg { width: 15px; height: 14px; fill: currentColor; }
+.snd .x, .snd__off, .snd__tap, .snd__play { display: none; }
+.short.muted .snd .wav, .short.muted .snd__on { display: none; }
+.short.muted .snd .x, .short.muted .snd__off { display: inline; }
+.short.blocked .snd { background: var(--red); color: #fff; animation: sndblink 1s steps(2) infinite; }
+.short.blocked .snd__off { display: none; } .short.blocked .snd__tap { display: inline; }
+.short.needs-tap .snd { top: 50%; right: auto; left: 50%; translate: -50% -50%; padding: 8px 12px; font-size: .8rem; background: var(--red); color: #fff; animation: none; }
+.short.needs-tap .snd span { display: none; } .short.needs-tap .snd .snd__play { display: inline; } .short.needs-tap .snd svg { display: none; }
+@keyframes sndblink { 50% { box-shadow: 2px 2px 0 var(--ink), 0 0 0 3px var(--paper); } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* eigen clips: geen nep-UI over de export heen, klik = pauze */
 /* #spon-label linksboven (vast, klapt niet uit) */
@@ -499,12 +505,16 @@ footer { padding: 30px 20px 36px; text-align: center; font: 400 .85rem var(--pix
 /* ---------- Mobiel ---------- */
 @media (max-width: 760px) {
   .spon-tag { top: 54px; left: 10px; font-size: .56rem; }
+  .snd { top: 52px; right: 8px; font-size: .54rem; padding: 3px 6px 3px 5px; gap: 4px; }
+  .snd svg { width: 12px; height: 11px; }
+  .short:not(.needs-tap) .snd span { display: none !important; }
+  .snd { padding: 4px 5px; }
+  .snd svg { width: 14px; height: 13px; }
   .short__ui { padding: 10px 10px 18px; }
   .cap { font-size: .66rem; line-height: 1.3; }
   .acts { gap: 8px; }
   .acts span { font-size: .6rem; }
   .acts svg { width: 20px; height: 20px; }
-  .snd { font-size: .7rem; padding: 5px 10px; }
   :root { --top: 100px; }
   body { font-size: 1rem; background-size: 24px 24px; }
   .top { flex-wrap: wrap; align-content: center; row-gap: 8px; padding-top: 6px; padding-bottom: 6px; background: rgba(255, 248, 185, .94); backdrop-filter: blur(8px); box-shadow: 0 2px 0 var(--ink); }

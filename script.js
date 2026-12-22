@@ -136,7 +136,7 @@
   feed.innerHTML = sh.map((v, i) => `
     <div class="short${v.clip ? ' short--clip' : ''}" style="--i:${i}">
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
-      ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__play">▶ tik om af te spelen</span><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
+      ${v.clip ? `<button class="snd" aria-label="Geluid aan/uit" aria-pressed="true"><svg viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path class="spk" d="M0 3h2V2h1V1h1V0h1v8H4V7H3V6H2V5H0z"/><path class="wav" d="M6 2h1v4H6zM8 1h1v6H8z"/><path class="x" d="M6 2h1v1H6zM8 2h1v1H8zM7 3h1v2H7zM6 5h1v1H6zM8 5h1v1H8z"/></svg><span class="snd__on">geluid aan</span><span class="snd__off">gedempt</span><span class="snd__tap">tik voor geluid</span><span class="snd__play">▶ afspelen</span></button>` : ''}
       ${v.info ? `<span class="sr">${esc(v.info)}</span>` : ''}
       ${v.sponsored ? '<span class="spon-tag">#spon · branded</span>' : ''}
       ${v.clip ? '<span class="pause-ico" aria-hidden="true"></span>' : ''}
@@ -147,21 +147,32 @@
     </div>`).join('');
   const shortEls = [...feed.children];
   const shortResets = shortEls.map((el, i) => mountVideo(el, { id: sh[i].id, clip: sh[i].clip, poster: sh[i].poster, title: sh[i].title, tall: true, empty: 'Short volgt', manual: true }));
-  // eigen clips: alleen de actieve short speelt, en alleen als de sectie in beeld is
-  let soundOn = false, shortsVisible = false, userPaused = false;
+  // eigen clips: alleen de actieve short speelt (met geluid), en alleen als de sectie in beeld is.
+  // Browsers staan geluid pas toe na een klik/tik op de pagina: tot dan speelt hij gedempt.
+  let soundOn = true, blocked = false, shortsVisible = false, userPaused = false;
   const syncShortVideos = () => shortEls.forEach((el, i) => {
     const v = el.querySelector('video'); if (!v) return;
-    v.muted = !soundOn;
-    el.classList.toggle('paused', userPaused && i === Math.max(lastShort, 0));
-    if (i === Math.max(lastShort, 0) && shortsVisible && !userPaused) v.play().then(() => el.classList.remove('needs-tap')).catch(() => el.classList.add('needs-tap')); else v.pause();
-    el.querySelector('.snd')?.setAttribute('aria-pressed', soundOn);
+    const active = i === Math.max(lastShort, 0);
+    el.classList.toggle('paused', userPaused && active);
+    const mark = () => { el.classList.toggle('muted', v.muted); el.classList.toggle('blocked', blocked && soundOn); el.querySelector('.snd')?.setAttribute('aria-pressed', !v.muted); };
+    v.muted = !soundOn || blocked;
+    if (active && shortsVisible && !userPaused) {
+      v.play().then(() => { el.classList.remove('needs-tap'); mark(); }).catch(() => {
+        if (!v.muted) { blocked = true; v.muted = true; v.play().then(() => { el.classList.remove('needs-tap'); mark(); }).catch(() => el.classList.add('needs-tap')); }
+        else el.classList.add('needs-tap');
+        mark();
+      });
+    } else v.pause();
+    mark();
   });
+  const unlock = () => { if (blocked) { blocked = false; syncShortVideos(); } };
+  ['pointerup', 'keydown', 'touchend'].forEach(t => document.addEventListener(t, unlock, { capture: true, passive: true }));
   new IntersectionObserver(es => { shortsVisible = es[0].isIntersecting; syncShortVideos(); }, { threshold: .25 }).observe($('.phone'));
   feed.addEventListener('click', e => {
     const snd = e.target.closest('.snd');
+    if (snd) { userPaused = false; if (blocked || snd.closest('.short').classList.contains('needs-tap')) { blocked = false; soundOn = true; } else soundOn = !soundOn; syncShortVideos(); return; }
     const fr = e.target.closest('.short--clip .frame');
-    if (fr && !fr.closest('.short').classList.contains('needs-tap')) { userPaused = !userPaused; syncShortVideos(); return; }
-    if (snd) { userPaused = false; const sEl = snd.closest('.short'); soundOn = sEl.classList.contains('needs-tap') ? true : !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
+    if (fr && !fr.closest('.short').classList.contains('needs-tap')) { userPaused = !userPaused; syncShortVideos(); }
   });
   $('#shortBars').innerHTML = sh.map(() => '<i><b></b></i>').join('');
   const shortBars = [...$('#shortBars').children];
