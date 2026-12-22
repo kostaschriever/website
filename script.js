@@ -136,14 +136,12 @@
   feed.innerHTML = sh.map((v, i) => `
     <div class="short" style="--i:${i}">
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
-      ${v.sponsored ? '<span class="spon-tag">#spon</span>' : ''}
-      ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
-      ${v.info ? `<button class="info-btn" aria-label="Info over deze video" aria-expanded="false">i</button>
-      <div class="short__info" role="note">
-        ${v.sponsored ? '<span class="short__info-tag">Branded content · #spon</span>' : ''}
-        ${v.brand ? `<strong>In samenwerking met ${esc(v.brand)}</strong>` : ''}
-        <p>${esc(v.info)}</p>
-        ${(v.roles || []).length ? `<ul>${v.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__play">▶ tik om af te spelen</span><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
+      ${v.info ? `<div class="short__info" role="note">
+        <span class="short__info-tag">${v.sponsored ? '#spon · branded' : 'info'}</span>
+        ${v.brand ? `<strong>i.s.m. ${esc(v.brand)}</strong>` : ''}
+        ${(v.roles || []).length ? `<ul><li class="lbl">ik deed</li>${v.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        <span class="sr">${esc(v.info)}</span>
       </div>` : ''}
       <div class="short__ui">
         <p class="cap"><b>${v.own ? '@kostaworks_fdm' : v.sponsored ? '#spon · ' + esc(v.brand || v.client) : '@' + esc((v.client || 'kosta').toLowerCase().replace(/\s+/g, ''))}</b><br>${esc(v.title)}</p>
@@ -157,15 +155,13 @@
   const syncShortVideos = () => shortEls.forEach((el, i) => {
     const v = el.querySelector('video'); if (!v) return;
     v.muted = !soundOn;
-    if (i === Math.max(lastShort, 0) && shortsVisible && !RM) v.play().catch(() => {}); else v.pause();
+    if (i === Math.max(lastShort, 0) && shortsVisible) v.play().then(() => el.classList.remove('needs-tap')).catch(() => el.classList.add('needs-tap')); else v.pause();
     el.querySelector('.snd')?.setAttribute('aria-pressed', soundOn);
   });
   new IntersectionObserver(es => { shortsVisible = es[0].isIntersecting; syncShortVideos(); }, { threshold: .25 }).observe($('.phone'));
   feed.addEventListener('click', e => {
     const snd = e.target.closest('.snd');
-    if (snd) { soundOn = !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
-    const ib = e.target.closest('.info-btn');
-    if (ib) { const sEl = ib.closest('.short'), open = sEl.classList.toggle('info-open'); ib.setAttribute('aria-expanded', open); }
+    if (snd) { const sEl = snd.closest('.short'); soundOn = sEl.classList.contains('needs-tap') ? true : !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
   });
   $('#shortBars').innerHTML = sh.map(() => '<i><b></b></i>').join('');
   const shortBars = [...$('#shortBars').children];
@@ -256,7 +252,7 @@
     shortBars.forEach((b, i) => b.style.setProperty('--f', i < act ? 1 : i > act ? 0 : (k === act && act < n - 1 ? clamp(f / .3) : 1).toFixed(3)));
     if (act !== lastShort) {
       shortEls.forEach((el, i) => el.classList.toggle('on', i === act));
-      if (lastShort >= 0) { shortResets[lastShort](); shortEls[lastShort].classList.remove('info-open'); }
+      if (lastShort >= 0) shortResets[lastShort]();
       showShort(act); lastShort = act; syncShortVideos();
     }
   }
