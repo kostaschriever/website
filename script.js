@@ -177,11 +177,18 @@
   $('#shortBars').innerHTML = sh.map(() => '<i><b></b></i>').join('');
   const shortBars = [...$('#shortBars').children];
   $('#shortTot').textContent = sh.length;
-  const shortNow = $('#shortNow'), shortNum = $('#shortNum');
+  const shortNow = $('#shortNow'), shortNum = $('#shortNum'), zoomBtn = $('#shortZoom');
+  zoomBtn.addEventListener('click', () => {
+    const v = shortEls[Math.max(lastShort, 0)]?.querySelector('video'); if (!v) return;
+    blocked = false; userPaused = false; syncShortVideos();
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+    else v.webkitEnterFullscreen?.();
+  });
   const showShort = i => {
     const v = sh[i]; if (!v) return;
     shortNow.innerHTML = `${v.client ? `<span class="client${v.own ? ' own' : ''}">${esc(v.client)}</span>` : ''}${v.sponsored ? '<span class="client spon">#spon</span>' : ''}<strong>${esc(v.title)}</strong>${(v.roles || []).length ? `<span class="v">Ik deed: ${v.roles.map(esc).join(' + ').toLowerCase()}</span>` : ''}${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
     shortNum.textContent = i + 1;
+    zoomBtn.hidden = !shortEls[i]?.querySelector('video');
   };
 
   /* ---------- Eigen kanaal ---------- */
@@ -189,7 +196,10 @@
   if (ch.name) $('#chName').textContent = ch.name;
   if (ch.logo) { const lg = $('#chLogo'); lg.src = ch.logo; lg.hidden = false; }
   $('#chStats').innerHTML = (ch.stats || []).filter(s => s.value).map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
-  $('#sponsors').innerHTML = (ch.sponsors || []).map(s => `<li>${esc(s)}</li>`).join('');
+  $('#sponsors').innerHTML = (ch.sponsors || []).map(s => {
+    const o = typeof s === 'string' ? { name: s } : s;
+    return `<li>${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener" aria-label="Bekijk de video met ${esc(o.name)}">${esc(o.name)}</a>` : esc(o.name)}</li>`;
+  }).join('');
   if (!(ch.sponsors || []).length) $('.studio__label').remove();
   $('#chLinks').innerHTML = [['YouTube', ch.youtube], ['Instagram', ch.instagram]].filter(([, u]) => u)
     .map(([n, u]) => `<a class="btn btn--sm" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
