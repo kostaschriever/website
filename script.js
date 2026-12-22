@@ -93,7 +93,7 @@
         <h3>${esc(v.title)}</h3>
         ${v.note ? `<p>${esc(v.note)}</p>` : ''}
         ${v.own ? '<p class="own-note">↳ van mijn eigen kanaal! <a href="#kanaal">meer daarover</a></p>' : ''}
-        ${full ? `<a class="full" href="${full}" target="_blank" rel="noopener">Bekijk de volledige video ↗</a>` : '<span class="full" aria-disabled="true">Link naar volledige video volgt</span>'}
+        ${full ? `<a class="full" href="${full}" target="_blank" rel="noopener">Bekijk de volledige video ↗</a>` : ''}
       </div>
     </article>`;
   }).join('');
@@ -188,25 +188,9 @@
     location.href = `mailto:${email}?subject=${encodeURIComponent($('#mailSubj').value)}&body=${encodeURIComponent($('#mailBody').value)}`;
   });
   if (S.whatsapp) { const wa = $('#wa'); wa.hidden = false; wa.href = 'https://wa.me/' + encodeURIComponent(S.whatsapp); }
-  $('#socials').innerHTML = (S.socials || []).map(s => s.url
-    ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a></li>`
-    : `<li><a>${esc(s.name)}</a></li>`).join('');
+  $('#socials').innerHTML = (S.socials || []).filter(s => s.url)
+    .map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a></li>`).join('');
   $('#jaar').textContent = new Date().getFullYear();
-
-  /* ---------- Stickers verslepen ---------- */
-  document.querySelectorAll('.drag').forEach(el => {
-    let sx, sy, ox = 0, oy = 0;
-    el.addEventListener('pointerdown', e => {
-      if (e.button) return;
-      sx = e.clientX - ox; sy = e.clientY - oy; el.setPointerCapture(e.pointerId); el.classList.add('grabbing');
-    });
-    el.addEventListener('pointermove', e => {
-      if (!el.classList.contains('grabbing')) return;
-      ox = e.clientX - sx; oy = e.clientY - sy; el.style.translate = `${ox}px ${oy}px`;
-    });
-    const up = () => el.classList.remove('grabbing');
-    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  });
 
   /* ---------- Verschijnen bij scrollen ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
