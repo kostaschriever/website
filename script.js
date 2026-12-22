@@ -138,6 +138,7 @@
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
       ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__play">▶ tik om af te spelen</span><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
       ${v.info ? `<span class="sr">${esc(v.info)}</span>` : ''}
+      ${v.sponsored ? '<span class="spon-tag">#spon · branded</span>' : ''}
       ${v.clip ? '<span class="pause-ico" aria-hidden="true"></span>' : ''}
       <div class="short__ui">
         <p class="cap"><b>${v.own ? '@kostaworks_fdm' : v.sponsored ? '#spon · ' + esc(v.brand || v.client) : '@' + esc((v.client || 'kosta').toLowerCase().replace(/\s+/g, ''))}</b><br>${esc(v.title)}</p>

@@ -317,11 +317,9 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .short.needs-tap .snd__play { display: inline; } .short.needs-tap .snd__off, .short.needs-tap .snd__on { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* eigen clips: geen nep-UI over de export heen, klik = pauze */
-.short--clip .short__ui { display: none; }
+/* #spon-label linksboven (vast, klapt niet uit) */
+.spon-tag { position: absolute; z-index: 5; top: 64px; left: 12px; padding: 2px 7px; border-radius: 4px; background: var(--paper); color: var(--ink); font: 400 .66rem var(--pixel); box-shadow: 2px 2px 0 rgba(0,0,0,.35); }
 .short--clip .frame { cursor: var(--hand-cur); }
-.short--clip .snd { top: auto; bottom: 16px; translate: -50% 0; font-size: .75rem; padding: 5px 11px; }
-.short--clip.sound .snd { bottom: 16px; opacity: .6; }
-.short--clip.needs-tap .snd { top: 50%; bottom: auto; translate: -50% -50%; }
 .pause-ico { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .pause-ico::before { content: ""; width: 0; height: 0; margin-left: 5px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
 .short.paused .pause-ico { opacity: 1; }
@@ -500,6 +498,13 @@ footer { padding: 30px 20px 36px; text-align: center; font: 400 .85rem var(--pix
 
 /* ---------- Mobiel ---------- */
 @media (max-width: 760px) {
+  .spon-tag { top: 54px; left: 10px; font-size: .56rem; }
+  .short__ui { padding: 10px 10px 18px; }
+  .cap { font-size: .66rem; line-height: 1.3; }
+  .acts { gap: 8px; }
+  .acts span { font-size: .6rem; }
+  .acts svg { width: 20px; height: 20px; }
+  .snd { font-size: .7rem; padding: 5px 10px; }
   :root { --top: 100px; }
   body { font-size: 1rem; background-size: 24px 24px; }
   .top { flex-wrap: wrap; align-content: center; row-gap: 8px; padding-top: 6px; padding-bottom: 6px; background: rgba(255, 248, 185, .94); backdrop-filter: blur(8px); box-shadow: 0 2px 0 var(--ink); }
