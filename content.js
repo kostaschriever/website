@@ -53,6 +53,9 @@ window.SITE = {
   ],
 
   // EIGEN KANAAL
+  // Links die automatisch op elke vermelding van de naam komen
+  autoLinks: { 'Bright TV': 'https://www.youtube.com/@BrightNL', Bright: 'https://www.youtube.com/@BrightNL' },
+
   channel: {
     name: 'KostaWorks FDM',
     logo: 'img/kostaworks-logo.webp',

@@ -184,9 +184,29 @@
     if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
     else v.webkitEnterFullscreen?.();
   });
+  // elke vermelding van bijv. "Bright" wordt een link naar hun kanaal (ook in later getoonde tekst)
+  const AUTO = Object.entries(S.autoLinks || {}).filter(([, u]) => u).sort((a, b) => b[0].length - a[0].length);
+  const autoLink = root => {
+    if (!AUTO.length || !root) return;
+    const re = new RegExp(`\\b(${AUTO.map(([k]) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'g');
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.parentElement.closest('a, button, script, style, .phone__feed, [aria-hidden="true"]') || !re.test(n.data) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment(); let last = 0; re.lastIndex = 0;
+      n.data.replace(re, (m, k, i) => {
+        frag.append(n.data.slice(last, i));
+        const a = document.createElement('a'); a.href = AUTO.find(([key]) => key === k)[1]; a.target = '_blank'; a.rel = 'noopener'; a.className = 'auto-link'; a.textContent = m; a.setAttribute('aria-label', m + ' op YouTube');
+        frag.append(a); last = i + m.length; return m;
+      });
+      frag.append(n.data.slice(last)); n.replaceWith(frag);
+    });
+  };
+  window.__autoLink = autoLink;
   const showShort = i => {
     const v = sh[i]; if (!v) return;
     shortNow.innerHTML = `${v.client ? `<span class="client${v.own ? ' own' : ''}">${esc(v.client)}</span>` : ''}${v.sponsored ? '<span class="client spon">#spon</span>' : ''}<strong>${esc(v.title)}</strong>${(v.roles || []).length ? `<span class="v">Ik deed: ${v.roles.map(esc).join(' + ').toLowerCase()}</span>` : ''}${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
+    autoLink(shortNow);
     shortNum.textContent = i + 1;
     zoomBtn.hidden = !shortEls[i]?.querySelector('video');
   };
@@ -292,4 +312,5 @@
   document.fonts?.ready.then(relayout);
   relayout();
   if (RM) { shortEls.forEach(el => el.classList.add('on')); showShort(0); }
+  autoLink(document.querySelector('main'));
 }

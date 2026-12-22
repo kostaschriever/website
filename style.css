@@ -355,6 +355,9 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .studio__body { padding: 24px; display: grid; gap: 18px; }
 .studio__logo { width: min(100%, 340px); justify-self: center; transform: rotate(-3deg); filter: drop-shadow(4px 5px 0 rgba(42,24,53,.2)); transition: transform .4s var(--spring); }
 .ch-link { color: inherit; }
+.auto-link { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.auto-link:hover { text-decoration-color: currentColor; }
+.client .auto-link, .tag .auto-link { text-decoration: none; }
 .ch-link--logo { display: contents; }
 .ch-link--logo .studio__logo { cursor: var(--hand-cur); }
 .ch-link b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
