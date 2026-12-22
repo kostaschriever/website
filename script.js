@@ -13,19 +13,19 @@
   const iframe = (src, title) => `<iframe src="${src}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 
   /* Video in een vak: eigen clip (stil, loopt) of YouTube-thumbnail; klik = afspelen met geluid */
-  function mountVideo(box, { id, start, end, clip, title, tall, empty }) {
+  function mountVideo(box, { id, start, end, clip, poster, title, tall, empty, manual }) {
     const frame = document.createElement('div');
     frame.className = 'frame';
     box.prepend(frame);
     const draw = () => {
       if (!id && !clip) { frame.innerHTML = ph(empty || 'Video volgt', 'hier komt je beste stukje'); return; }
       frame.innerHTML = (clip
-        ? `<video src="${esc(clip)}" muted loop playsinline preload="metadata"></video>`
+        ? `<video src="${esc(clip)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="metadata"></video>`
         : `<img src="${thumb(id, tall)}" alt="" loading="lazy">`) + (id ? `<button class="play" aria-label="Speel ${esc(title)}"></button>` : '');
       const img = frame.querySelector('img');
       img?.addEventListener('error', () => { img.src = `https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg`; }, { once: true });
       const v = frame.querySelector('video');
-      if (v && !RM) clipObserver.observe(v);
+      if (v && !RM && !manual) clipObserver.observe(v);
       frame.querySelector('.play')?.addEventListener('click', () => { frame.innerHTML = iframe(embed(id, start, end), title); });
     };
     draw();
@@ -136,20 +136,44 @@
   feed.innerHTML = sh.map((v, i) => `
     <div class="short" style="--i:${i}">
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
+      ${v.sponsored ? '<span class="spon-tag">#spon</span>' : ''}
+      ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
+      ${v.info ? `<button class="info-btn" aria-label="Info over deze video" aria-expanded="false">i</button>
+      <div class="short__info" role="note">
+        ${v.sponsored ? '<span class="short__info-tag">Branded content · #spon</span>' : ''}
+        ${v.brand ? `<strong>In samenwerking met ${esc(v.brand)}</strong>` : ''}
+        <p>${esc(v.info)}</p>
+        ${(v.roles || []).length ? `<ul>${v.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+      </div>` : ''}
       <div class="short__ui">
-        <p class="cap"><b>${v.own ? '@kostaworks_fdm' : '@' + esc((v.client || 'kosta').toLowerCase().replace(/\s+/g, ''))}</b><br>${esc(v.title)}</p>
+        <p class="cap"><b>${v.own ? '@kostaworks_fdm' : v.sponsored ? '#spon · ' + esc(v.brand || v.client) : '@' + esc((v.client || 'kosta').toLowerCase().replace(/\s+/g, ''))}</b><br>${esc(v.title)}</p>
         <div class="acts"><span>${ico.heart}${esc(v.views || 'Like')}</span><span>${ico.chat}Reageer</span><span>${ico.share}Deel</span></div>
       </div>
     </div>`).join('');
   const shortEls = [...feed.children];
-  const shortResets = shortEls.map((el, i) => mountVideo(el, { id: sh[i].id, title: sh[i].title, tall: true, empty: 'Short volgt' }));
+  const shortResets = shortEls.map((el, i) => mountVideo(el, { id: sh[i].id, clip: sh[i].clip, poster: sh[i].poster, title: sh[i].title, tall: true, empty: 'Short volgt', manual: true }));
+  // eigen clips: alleen de actieve short speelt, en alleen als de sectie in beeld is
+  let soundOn = false, shortsVisible = false;
+  const syncShortVideos = () => shortEls.forEach((el, i) => {
+    const v = el.querySelector('video'); if (!v) return;
+    v.muted = !soundOn;
+    if (i === Math.max(lastShort, 0) && shortsVisible && !RM) v.play().catch(() => {}); else v.pause();
+    el.querySelector('.snd')?.setAttribute('aria-pressed', soundOn);
+  });
+  new IntersectionObserver(es => { shortsVisible = es[0].isIntersecting; syncShortVideos(); }, { threshold: .25 }).observe($('.phone'));
+  feed.addEventListener('click', e => {
+    const snd = e.target.closest('.snd');
+    if (snd) { soundOn = !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
+    const ib = e.target.closest('.info-btn');
+    if (ib) { const sEl = ib.closest('.short'), open = sEl.classList.toggle('info-open'); ib.setAttribute('aria-expanded', open); }
+  });
   $('#shortBars').innerHTML = sh.map(() => '<i><b></b></i>').join('');
   const shortBars = [...$('#shortBars').children];
   $('#shortTot').textContent = sh.length;
   const shortNow = $('#shortNow'), shortNum = $('#shortNum');
   const showShort = i => {
     const v = sh[i]; if (!v) return;
-    shortNow.innerHTML = `${v.client ? `<span class="client${v.own ? ' own' : ''}">${esc(v.client)}</span>` : ''}<strong>${esc(v.title)}</strong>${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
+    shortNow.innerHTML = `${v.client ? `<span class="client${v.own ? ' own' : ''}">${esc(v.client)}</span>` : ''}${v.sponsored ? '<span class="client spon">#spon</span>' : ''}<strong>${esc(v.title)}</strong>${(v.roles || []).length ? `<span class="v">Ik deed: ${v.roles.map(esc).join(' + ').toLowerCase()}</span>` : ''}${v.views ? `<span class="v">${esc(v.views)} views</span>` : ''}`;
     shortNum.textContent = i + 1;
   };
 
@@ -232,8 +256,8 @@
     shortBars.forEach((b, i) => b.style.setProperty('--f', i < act ? 1 : i > act ? 0 : (k === act && act < n - 1 ? clamp(f / .3) : 1).toFixed(3)));
     if (act !== lastShort) {
       shortEls.forEach((el, i) => el.classList.toggle('on', i === act));
-      if (lastShort >= 0) shortResets[lastShort]();
-      showShort(act); lastShort = act;
+      if (lastShort >= 0) { shortResets[lastShort](); shortEls[lastShort].classList.remove('info-open'); }
+      showShort(act); lastShort = act; syncShortVideos();
     }
   }
   let ticking = false;

@@ -33,8 +33,15 @@ window.SITE = {
   ],
 
   // SHORTS / REELS (verticaal). own: true = van je eigen kanaal.
+  // clip = eigen mp4 in video/ (speelt in de telefoon), id = YouTube-ID.
+  // sponsored + brand + info + roles = info-kaartje als je over de telefoon hovert (op mobiel: i-knopje).
   shorts: [
-    { id: '', title: 'Short 1', client: 'Bright', views: '', own: false },
+    {
+      clip: 'video/pixel-11-pro.mp4', poster: 'img/pixel-11-pro-poster.jpg', id: '',
+      title: 'Pixel 11 Pro: hoe mis je geen mooi moment?', client: 'Pixel 11 Pro', brand: 'Pixel 11 Pro',
+      sponsored: true, roles: ['Camerawerk', 'Edit'], views: '', own: false,
+      info: 'Gesponsorde video in samenwerking met Pixel 11 Pro. Ik deed het camerawerk en de edit.',
+    },
     { id: '', title: 'Short 2', client: 'Bright', views: '', own: false },
     { id: '', title: 'Short van KostaWorks FDM', client: 'KostaWorks FDM', views: '', own: true },
     { id: '', title: 'Short 4', client: 'Bright', views: '', own: false },
