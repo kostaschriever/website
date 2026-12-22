@@ -354,6 +354,11 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .studio { transform: rotate(1.5deg); }
 .studio__body { padding: 24px; display: grid; gap: 18px; }
 .studio__logo { width: min(100%, 340px); justify-self: center; transform: rotate(-3deg); filter: drop-shadow(4px 5px 0 rgba(42,24,53,.2)); transition: transform .4s var(--spring); }
+.ch-link { color: inherit; }
+.ch-link--logo { display: contents; }
+.ch-link--logo .studio__logo { cursor: var(--hand-cur); }
+.ch-link b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.studio__links { justify-content: center; }
 .studio__logo:hover { transform: rotate(2deg) scale(1.04); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin: 0; }
 .stats:empty { display: none; }

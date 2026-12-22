@@ -195,6 +195,11 @@
   const ch = S.channel || {};
   if (ch.name) $('#chName').textContent = ch.name;
   if (ch.logo) { const lg = $('#chLogo'); lg.src = ch.logo; lg.hidden = false; }
+  if (ch.youtube) {
+    const wrap = (el, label) => { const a = document.createElement('a'); a.href = ch.youtube; a.target = '_blank'; a.rel = 'noopener'; a.className = 'ch-link'; a.setAttribute('aria-label', label); el.replaceWith(a); a.append(el); return a; };
+    wrap($('#chLogo'), 'Naar mijn YouTube-kanaal ' + (ch.name || '')).classList.add('ch-link--logo');
+    wrap($('#chName'), 'Naar mijn YouTube-kanaal');
+  }
   $('#chStats').innerHTML = (ch.stats || []).filter(s => s.value).map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
   $('#sponsors').innerHTML = (ch.sponsors || []).map(s => {
     const o = typeof s === 'string' ? { name: s } : s;
@@ -202,7 +207,7 @@
   }).join('');
   if (!(ch.sponsors || []).length) $('.studio__label').remove();
   $('#chLinks').innerHTML = [['YouTube', ch.youtube], ['Instagram', ch.instagram]].filter(([, u]) => u)
-    .map(([n, u]) => `<a class="btn btn--sm" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
+    .map(([n, u]) => `<a class="btn btn--sm" href="${esc(u)}" target="_blank" rel="noopener">${n === 'YouTube' ? 'Bekijk mijn kanaal' : n} ↗</a>`).join('');
 
   /* ---------- Over mij ---------- */
   $('#passPhoto').innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="">` : 'jouw<br>pasfoto';

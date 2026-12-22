@@ -56,7 +56,7 @@ window.SITE = {
   channel: {
     name: 'KostaWorks FDM',
     logo: 'img/kostaworks-logo.webp',
-    youtube: '',            // bijv. 'https://www.youtube.com/@kostaworks_fdm'
+    youtube: 'https://www.youtube.com/@KostaWorks_FDM',
     instagram: '',          // bijv. 'https://www.instagram.com/kostaworks_fdm'
     stats: [                // alleen echte cijfers; leeg = verborgen
       { value: '', label: 'abonnees' },
