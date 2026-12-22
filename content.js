@@ -51,7 +51,7 @@ window.SITE = {
       { value: '', label: 'views' },
       { value: '', label: 'video\'s' },
     ],
-    sponsors: ['PCBWay', 'Justway', 'Hozo Design'],
+    sponsors: ['PCBWay', 'Justway', 'Hozo Design', 'Gaahleri'],
   },
 
   // ERVARING
@@ -62,10 +62,14 @@ window.SITE = {
     },
   ],
 
-  // GEAR
-  cameras: ['Sony a7 IV', 'Sony ZV-E10 II'],
-  lenses: ['Tamron 17-70mm f/2.8', '16-50mm'],
-  software: ['Premiere Pro', 'After Effects', 'Photoshop', 'Lightroom', 'Notion'],
+  // GEAR: foto's zweven rond in de "gear"-sectie (PNG/WebP met transparante achtergrond)
+  gearPhotos: [
+    { img: 'img/gear-zve10ii.webp', name: 'Sony ZV-E10 II', type: 'camera' },
+    { img: 'img/gear-16-50.webp', name: 'Sony 16-50mm', type: 'lens' },
+  ],
+  cameras: [],
+  lenses: [],
+  software: ['Premiere Pro', 'After Effects', 'Photoshop', 'Lightroom'],
 
   // CONTACT
   email: 'hallo@kostaschriever.nl',

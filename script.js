@@ -173,6 +173,14 @@
   const abbr = { 'Premiere Pro': 'Pr', 'After Effects': 'Ae', 'Photoshop': 'Ps', 'Lightroom': 'Lr', 'Notion': 'N' };
   const rot = i => `--r:${[-4, 3, -2, 5, -3, 2][i % 6]}deg`;
   let gi = 0;
+  const gp = (S.gearPhotos || []).filter(g => g.img);
+  if (gp.length) {
+    const star = '<svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/></svg>';
+    const st = $('#gearStage'); st.hidden = false;
+    st.innerHTML = `<div class="gear-stage__bar"><span class="dots"><i></i><i></i><i></i></span><p>mijn_gear.exe</p></div>
+      <div class="gear-stage__sky" aria-hidden="true">${[...Array(7)].map((_, i) => `<span class="spark s${i}">${star}</span>`).join('')}<i class="orbit"></i></div>
+      ${gp.map((g, i) => `<figure class="gear-item gear-item--${esc(g.type || 'item')} g${i}"><div class="gear-float"><img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy"></div><i class="gear-shadow"></i><figcaption>${esc(g.name)}</figcaption></figure>`).join('')}`;
+  }
   $('#gear').innerHTML = [
     ...(S.cameras || []).map(x => `<li class="cam" style="${rot(gi++)}">📷 ${esc(x)}</li>`),
     ...(S.lenses || []).map(x => `<li class="lens" style="${rot(gi++)}">${esc(x)}</li>`),
