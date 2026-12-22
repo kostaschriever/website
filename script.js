@@ -134,15 +134,11 @@
     share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l8 8-8 8v-5c-6 0-9.5 2-12 6 1-6 4-11 12-12V4z"/></svg>'
   };
   feed.innerHTML = sh.map((v, i) => `
-    <div class="short" style="--i:${i}">
+    <div class="short${v.clip ? ' short--clip' : ''}" style="--i:${i}">
       ${v.own ? '<span class="sticker">Eigen kanaal ✦</span>' : ''}
       ${v.clip ? '<button class="snd" aria-label="Geluid aan" aria-pressed="false"><span class="snd__play">▶ tik om af te spelen</span><span class="snd__off">🔇 tik voor geluid</span><span class="snd__on">🔊 geluid aan</span></button>' : ''}
-      ${v.info ? `<div class="short__info" role="note">
-        <span class="short__info-tag">${v.sponsored ? '#spon · branded' : 'info'}</span>
-        ${v.brand ? `<strong>i.s.m. ${esc(v.brand)}</strong>` : ''}
-        ${(v.roles || []).length ? `<ul><li class="lbl">ik deed</li>${v.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
-        <span class="sr">${esc(v.info)}</span>
-      </div>` : ''}
+      ${v.info ? `<span class="sr">${esc(v.info)}</span>` : ''}
+      ${v.clip ? '<span class="pause-ico" aria-hidden="true"></span>' : ''}
       <div class="short__ui">
         <p class="cap"><b>${v.own ? '@kostaworks_fdm' : v.sponsored ? '#spon · ' + esc(v.brand || v.client) : '@' + esc((v.client || 'kosta').toLowerCase().replace(/\s+/g, ''))}</b><br>${esc(v.title)}</p>
         <div class="acts"><span>${ico.heart}${esc(v.views || 'Like')}</span><span>${ico.chat}Reageer</span><span>${ico.share}Deel</span></div>
@@ -151,17 +147,20 @@
   const shortEls = [...feed.children];
   const shortResets = shortEls.map((el, i) => mountVideo(el, { id: sh[i].id, clip: sh[i].clip, poster: sh[i].poster, title: sh[i].title, tall: true, empty: 'Short volgt', manual: true }));
   // eigen clips: alleen de actieve short speelt, en alleen als de sectie in beeld is
-  let soundOn = false, shortsVisible = false;
+  let soundOn = false, shortsVisible = false, userPaused = false;
   const syncShortVideos = () => shortEls.forEach((el, i) => {
     const v = el.querySelector('video'); if (!v) return;
     v.muted = !soundOn;
-    if (i === Math.max(lastShort, 0) && shortsVisible) v.play().then(() => el.classList.remove('needs-tap')).catch(() => el.classList.add('needs-tap')); else v.pause();
+    el.classList.toggle('paused', userPaused && i === Math.max(lastShort, 0));
+    if (i === Math.max(lastShort, 0) && shortsVisible && !userPaused) v.play().then(() => el.classList.remove('needs-tap')).catch(() => el.classList.add('needs-tap')); else v.pause();
     el.querySelector('.snd')?.setAttribute('aria-pressed', soundOn);
   });
   new IntersectionObserver(es => { shortsVisible = es[0].isIntersecting; syncShortVideos(); }, { threshold: .25 }).observe($('.phone'));
   feed.addEventListener('click', e => {
     const snd = e.target.closest('.snd');
-    if (snd) { const sEl = snd.closest('.short'); soundOn = sEl.classList.contains('needs-tap') ? true : !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
+    const fr = e.target.closest('.short--clip .frame');
+    if (fr && !fr.closest('.short').classList.contains('needs-tap')) { userPaused = !userPaused; syncShortVideos(); return; }
+    if (snd) { userPaused = false; const sEl = snd.closest('.short'); soundOn = sEl.classList.contains('needs-tap') ? true : !soundOn; shortEls.forEach(el => el.classList.toggle('sound', soundOn)); syncShortVideos(); return; }
   });
   $('#shortBars').innerHTML = sh.map(() => '<i><b></b></i>').join('');
   const shortBars = [...$('#shortBars').children];
@@ -253,7 +252,7 @@
     if (act !== lastShort) {
       shortEls.forEach((el, i) => el.classList.toggle('on', i === act));
       if (lastShort >= 0) shortResets[lastShort]();
-      showShort(act); lastShort = act; syncShortVideos();
+      userPaused = false; showShort(act); lastShort = act; syncShortVideos();
     }
   }
   let ticking = false;

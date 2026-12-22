@@ -289,10 +289,10 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .arrows button:hover { transform: scale(1.1) rotate(-8deg); }
 .arrows button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .count { font: 800 1.1rem var(--sans); min-width: 3ch; text-align: center; }
-.phone { position: relative; z-index: 1; height: min(calc(100svh - var(--top) - 60px), 740px); aspect-ratio: 9 / 19.2; padding: 10px; border-radius: 46px; background: var(--ink);
+.phone { position: relative; z-index: 1; height: min(calc(100svh - var(--top) - 60px), 740px); width: max-content; padding: 10px; border-radius: 46px; background: var(--ink);
   box-shadow: 0 0 0 3px var(--ink), 14px 16px 0 var(--red); transform: rotate(calc(3deg - var(--enter, 1) * 3deg)) translateY(calc((1 - var(--enter, 1)) * 12vh)); }
 .phone::before { content: ""; position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 30%; height: 22px; border-radius: 20px; background: #000; z-index: 6; }
-.phone__screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: #000; clip-path: inset(0 round 37px); isolation: isolate; }
+.phone__screen { position: relative; height: 100%; aspect-ratio: 9 / 16; border-radius: 37px; overflow: hidden; background: #000; clip-path: inset(0 round 37px); isolation: isolate; }
 .phone__bars { position: absolute; top: 52px; left: 14px; right: 14px; z-index: 5; display: flex; gap: 4px; }
 .phone__bars i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
 .phone__bars b { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(var(--f, 0)); }
@@ -315,28 +315,17 @@ h1 .l { display: inline-block; animation: pop .7s var(--spring) both; animation-
 .short.sound .snd__on { display: inline; } .short.sound .snd__off { display: none; }
 .short.needs-tap .snd { top: 50%; bottom: auto; translate: -50% -50%; opacity: 1; font-size: .95rem; padding: 10px 16px; background: var(--red); }
 .short.needs-tap .snd__play { display: inline; } .short.needs-tap .snd__off, .short.needs-tap .snd__on { display: none; }
-.short__info { position: absolute; z-index: 6; top: 50px; left: 10px; max-width: calc(100% - 20px); padding: 7px 10px 8px; border-radius: 10px; background: rgba(20, 12, 30, .72); backdrop-filter: blur(6px); color: #fff; border: 1.5px solid rgba(255,255,255,.25); }
-.short__info-tag { display: inline-block; padding: 1px 6px; background: var(--paper); color: var(--ink); font: 400 .62rem var(--pixel); border-radius: 3px; }
-.short__info strong { display: none; margin-top: 5px; font: 400 .95rem/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em; }
-.short__info ul { list-style: none; margin: 5px 0 0; padding: 0; display: none; flex-wrap: wrap; align-items: center; gap: 4px; }
-.short__info li { padding: 1px 7px; border-radius: 999px; background: var(--green); color: var(--ink); font-weight: 700; font-size: .68rem; }
-.short__info li.lbl { background: none; color: rgba(255,255,255,.75); padding: 0 2px 0 0; font-weight: 500; }
-.short__info .sr, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* desktop: label klapt open zolang de muis op de telefoon staat */
-@media (hover: hover) {
-  .short__info { transition: background .25s; }
-  .phone:hover .short.on .short__info { background: rgba(20, 12, 30, .85); }
-  .phone:hover .short.on .short__info strong { display: block; animation: fade .3s var(--ease) both; }
-  .phone:hover .short.on .short__info ul { display: flex; animation: fade .3s var(--ease) both; }
-}
-/* touch: geen hover, dus de info staat er altijd (klein) */
-@media (hover: none) {
-  .short__info { top: 46px; left: 8px; padding: 5px 8px 6px; border-radius: 8px; }
-  .short__info-tag { font-size: .55rem; }
-  .short__info strong { display: block; margin-top: 3px; font-size: .75rem; }
-  .short__info ul { display: flex; margin-top: 3px; gap: 3px; }
-  .short__info li { font-size: .6rem; padding: 0 6px; }
-}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* eigen clips: geen nep-UI over de export heen, klik = pauze */
+.short--clip .short__ui { display: none; }
+.short--clip .frame { cursor: var(--hand-cur); }
+.short--clip .snd { top: auto; bottom: 16px; translate: -50% 0; font-size: .75rem; padding: 5px 11px; }
+.short--clip.sound .snd { bottom: 16px; opacity: .6; }
+.short--clip.needs-tap .snd { top: 50%; bottom: auto; translate: -50% -50%; }
+.pause-ico { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.pause-ico::before { content: ""; width: 0; height: 0; margin-left: 5px; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.short.paused .pause-ico { opacity: 1; }
+.short.needs-tap .pause-ico { opacity: 0; }
 .shorts__now .client.spon { background: var(--red); color: #fff; margin-left: 6px; }
 
 .hn-phone { position: absolute; z-index: 2; color: var(--paper); right: calc(min(calc(100svh - var(--top) - 60px), 740px) * 9 / 19.2 + 6vw + 30px); bottom: 12%; transform: rotate(-6deg); }
@@ -566,7 +555,6 @@ footer { padding: 30px 20px 36px; text-align: center; font: 400 .85rem var(--pix
   .shorts__info { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; }
   .shorts__info .title { font-size: 2.3rem; grid-column: 1 / -1; }
   .shorts .sub { display: none; }
-  .shorts__now span.v { display: none; }
   .shorts__now .client.spon { margin-left: 0; }
   .shorts__now { margin: 0; min-height: 2.6em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .shorts__now .client { margin: 0; }
