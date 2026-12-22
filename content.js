@@ -42,7 +42,12 @@ window.SITE = {
       sponsored: true, roles: ['Camerawerk', 'Edit'], views: '', own: false,
       info: 'Gesponsorde video in samenwerking met Pixel 11 Pro. Ik deed het camerawerk en de edit.',
     },
-    { id: '', title: 'Short 2', client: 'Bright', views: '', own: false },
+    {
+      clip: 'video/huawei-watch-fit-5.mp4', poster: 'img/huawei-watch-fit-5-poster.jpg', id: '',
+      title: 'Huawei Watch Fit 5: de smartwatch die wél langer meegaat', client: 'Huawei Watch Fit 5', brand: 'Huawei Watch Fit 5',
+      sponsored: true, roles: ['Camerawerk', 'Edit'], views: '', own: false,
+      info: 'Gesponsorde video in samenwerking met Huawei Watch Fit 5. Ik deed het camerawerk en de edit.',
+    },
     { id: '', title: 'Short van KostaWorks FDM', client: 'KostaWorks FDM', views: '', own: true },
     { id: '', title: 'Short 4', client: 'Bright', views: '', own: false },
   ],
