@@ -63,7 +63,12 @@ window.SITE = {
       { value: '', label: 'views' },
       { value: '', label: 'video\'s' },
     ],
-    sponsors: ['PCBWay', 'Justway', 'Hozo Design', 'Gaahleri'],
+    sponsors: [
+      { name: 'PCBWay', url: 'https://www.youtube.com/watch?v=fbV2GNpJLS4&t=521s' },
+      { name: 'Justway', url: 'https://www.youtube.com/watch?v=fbV2GNpJLS4&t=521s' },
+      { name: 'Hozo Design', url: 'https://www.youtube.com/watch?v=RxZa1UOjobI' },
+      { name: 'Gaahleri', url: 'https://www.youtube.com/watch?v=ZWSD8t4ckfU&t=69s' },
+    ],
   },
 
   // ERVARING
